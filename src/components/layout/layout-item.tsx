@@ -40,6 +40,8 @@ export const LayoutItem = (props: Props) => {
 
   const effectiveMenuIcon =
     navCollapsed && menu_icon === 'disable' ? 'monochrome' : menu_icon
+  const showMenuIcon = effectiveMenuIcon !== 'disable'
+  const iconSlotWidth = 32
 
   const { setNodeRef, attributes, listeners, style, isDragging, disabled } =
     sortable ?? {}
@@ -68,12 +70,24 @@ export const LayoutItem = (props: Props) => {
             paddingLeft: 1,
             paddingRight: 1,
             marginRight: 1.25,
+            display: 'flex',
+            alignItems: 'center',
             cursor: draggable ? 'grab' : 'pointer',
             '&:active': draggable ? { cursor: 'grabbing' } : {},
             '& .MuiListItemText-primary': {
               color: 'text.primary',
               fontWeight: '700',
             },
+            ...(showMenuIcon && !navCollapsed
+              ? {
+                  '&::after': {
+                    content: '""',
+                    display: 'block',
+                    width: `${iconSlotWidth}px`,
+                    flexShrink: 0,
+                  },
+                }
+              : {}),
           },
           ({ palette: { mode, primary } }) => {
             const bgcolor =
@@ -96,7 +110,11 @@ export const LayoutItem = (props: Props) => {
           <ListItemIcon
             sx={{
               color: 'text.primary',
-              marginLeft: '6px',
+              minWidth: `${iconSlotWidth}px`,
+              width: `${iconSlotWidth}px`,
+              display: 'flex',
+              justifyContent: 'center',
+              alignItems: 'center',
               cursor: draggable ? 'grab' : 'inherit',
             }}
           >
@@ -104,14 +122,25 @@ export const LayoutItem = (props: Props) => {
           </ListItemIcon>
         )}
         {effectiveMenuIcon === 'colorful' && (
-          <ListItemIcon sx={{ cursor: draggable ? 'grab' : 'inherit' }}>
+          <ListItemIcon
+            sx={{
+              minWidth: `${iconSlotWidth}px`,
+              width: `${iconSlotWidth}px`,
+              display: 'flex',
+              justifyContent: 'center',
+              alignItems: 'center',
+              cursor: draggable ? 'grab' : 'inherit',
+            }}
+          >
             {icon[1]}
           </ListItemIcon>
         )}
         <ListItemText
           sx={{
-            textAlign: 'center',
-            marginLeft: effectiveMenuIcon === 'disable' ? '' : '-35px',
+            margin: 0,
+            '& .MuiTypography-root': {
+              textAlign: 'center',
+            },
           }}
           primary={children}
         />
